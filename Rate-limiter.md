@@ -1,5 +1,6 @@
 This is a generic rate limiter, which uses Redis as a backend to provide distributed rate limit. 
 
+---
 Here is an example of a configuration to setup a rate limiter.
 
 ```yaml
@@ -19,3 +20,4 @@ rate_limiters:                                  # List of rate limits - you can 
     rate_interval: 1                            # Rate limit interval e.g. 1 sec, 1 min etc
     rate_interval_unit: SECONDS                 # Unit of rate limit interval time 
 ```
+---
