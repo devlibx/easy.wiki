@@ -86,5 +86,12 @@ Things to ensure:
 3. **MUST - you must have DDB table describing permission (only describe is sufficient)**
 
 
+#### Some results:
+If you do not max out the WCU (which is 99+% of the time), then :
+   1. I was able to do 900+ writes per sec (over VPN which did not allow me to go above this)
+   2. Redis server did not cross 8% CPU 
 
+###### Why this happens
+This rate limit is powered by a Redis Lua script which takes most of the redis CPU. Buf if ```enable-acquire-optimization=true```, then we do not run this script, instead use simple Redis command to get permits (which is a very low CPU process). 
+That is why it is recommended to turn ```enable-acquire-optimization=true```
 
