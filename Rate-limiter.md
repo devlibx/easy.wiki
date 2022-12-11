@@ -36,6 +36,7 @@ And we want to adjust the rate limit to increase automatically. This lib gives a
 3. If anything goes wrong, the circuit will open and your code will not break. However, acquire call will be a no-op in this case.
    - maybe we can implement some kind of non-distributed rate limit as a fallback (TBD)
 
+  [Sample config file with defaults and min configs](https://github.com/devlibx/easy/blob/master/ratelimit/src/test/resources/example-ddb-config-sample-v3.yaml)
 
 ```yaml
 rate_limit_factory:
