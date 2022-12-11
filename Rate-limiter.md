@@ -46,6 +46,7 @@ rate_limit_factory:
   rate_limiters:
     example-config-normal:
       enabled: true
+
       redis:
         host: localhost
         port: 6379
@@ -53,8 +54,8 @@ rate_limit_factory:
                                          # WCU but will not adjust for burst and unused capacity    
       rate_type: OVERALL
       rate: 2
-      rate_interval: 1                  # For DDB use case, do not change it, it has to be 1 Sec. Not tested what will happen if this is not 
-                                        # the 1 sec 
+      rate_interval: 1                  # For the DDB use case, do not change it, it has to be 1 Sec. Not tested what will happen if this
+                                        # is not the 1 sec 
       rate_interval_unit: SECONDS
 
       properties:
