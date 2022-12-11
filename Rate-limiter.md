@@ -57,6 +57,10 @@ rate_limit_factory:
                                         # the 1 sec 
       rate_interval_unit: SECONDS
 
+      properties:
+        enable-acquire-optimization: true    # This is an optimization to reduce the load in Redis. Try this if you see high CPU usage in 
+                                             # redis  (recommended = set it to true)   
+
       rate_limit_job_config:
         refresh-time-in-sec: 10         # We need to check the actual DDB WCU value to adjust. This will tell how frequently we will do it                
         rate-limit-by-write: true
