@@ -1,7 +1,7 @@
 This is a generic rate limiter, which uses Redis as a backend to provide distributed rate limit. 
 
 ---
-Here is an example of a configuration to setup a rate limiter.
+Here is an example of a configuration to set up a rate limiter.
 
 ```yaml
 enabled: true                                   # If true rate limiter is on otherwise, any call to rate limit will be no-op
@@ -24,7 +24,7 @@ rate_limiters:                                  # List of rate limits - you can 
 
 
 ## DynamoDB-specific rate limiter
-We sometimes want to ensure we do not go above WCU. We may have provisioned the DDB which will scale, but it takes time.
+We sometimes want to ensure, we do not go above WCU. We may have provisioned the DDB which will scale, but it takes time.
 And we want to adjust the rate limit to increase automatically. This lib gives a way to achieve most of it
 
 1. Automatically change the rate limit to match the WCU 
@@ -32,7 +32,7 @@ And we want to adjust the rate limit to increase automatically. This lib gives a
    This means, you may have only 100 WCU, but if they are not used then DDB will allow you to consume this in a burst. In this case rate limiter
    will adjust and will allow you to go ahead
 3. If anything goes wrong, the circuit will open and your code will not break. However, acquire call will be a no-op in this case.
-   - may be we can implement some kind of non-distributed rate limit as fallback (TBD)
+   - maybe we can implement some kind of non-distributed rate limit as a fallback (TBD)
 
 
 ```yaml
@@ -40,9 +40,9 @@ rate_limit_factory:
   enabled: true
 
   prefix: test_easy                      # This is important if you share the same Redis. This is to avoid namespace clash. Give 
-                                           different prefix to each service
+                                         # different prefix to each service
                                          # all the data is stored with <prefix>-<some lib internal things>, and this prefix will avoid 
-                                           namespace collision 
+                                         # namespace collision 
   rate_limiters:
     example-config-normal:
       enabled: true
@@ -50,22 +50,22 @@ rate_limit_factory:
         host: localhost
         port: 6379
         version: v3                      # v3 is where we have auto adjust rate limit. v1 is the basic rate limit which will only scale with 
-                                           WCU but will not adjust for burst and unused capility    
+                                         # WCU but will not adjust for burst and unused capacity    
       rate_type: OVERALL
       rate: 2
       rate_interval: 1                  # For DDB use case, do not change it, it has to be 1 Sec. Not tested what will happen if this is not 
-                                          the 1 sec 
+                                        # the 1 sec 
       rate_interval_unit: SECONDS
 
       rate_limit_job_config:
-        refresh-time-in-sec: 10         # We need to check actual DDB WCU value to adjust. This will tell how frequent we will do it                
+        refresh-time-in-sec: 10         # We need to check the actual DDB WCU value to adjust. This will tell how frequently we will do it                
         rate-limit-by-write: true
         rate-limit-class: io.github.devlibx.easy.ratelimit.job.ddb.DynamoDbWriteRateLimitJob
 
         rate-limit-factor: 1            # This is IMP. Suppose you have 100 WCU and you want the WCU to consume all then use 1. Suppose you 
-                                          want to leave some buffer lefe e.g. even if I have 100 WCU never use > 90% capacity then you can 
-                                          adjust it  bys setting it 0.9
-                                          Simple logic - when I get the WCU from DDB, I just multiply that with this no and set it as rate 
+                                        # want to leave some buffer e.g. even if I have 100 WCU never use > 90% capacity then you can 
+                                        # adjust it by setting it 0.9
+                                        # Simple logic - when I get the WCU from DDB, I just multiply that with this no and set it as the rate 
                                           limit
         region: ap-south-1
         enabled: true                 
@@ -74,9 +74,9 @@ rate_limit_factory:
 ```
 
 Things to ensure:
-1. You have Redis running at the boot (if redis stops in between then we have circuit breakers to avoid the issue)
+1. You have Redis running at the boot (if Redis stops in between then we have circuit breakers to avoid the issue)
 2. You may see higher CPU usage in Redis
-3. **MUST - you must have DDB table describing permission (only describe is sufficent)**
+3. **MUST - you must have DDB table describing permission (only describe is sufficient)**
 
 
 
