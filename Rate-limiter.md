@@ -27,6 +27,8 @@ rate_limiters:                                  # List of rate limits - you can 
 We sometimes want to ensure, we do not go above WCU. We may have provisioned the DDB which will scale, but it takes time.
 And we want to adjust the rate limit to increase automatically. This lib gives a way to achieve most of it
 
+**NOTE - "version: v3" only works with DDB only rate per/second is supported". Any other time unit will not work properly"**
+
 1. Automatically change the rate limit to match the WCU 
 2. ALlow rate limiting to adjust so that the burst capacity (unused WCU during last 5 min can be utilized)
    This means, you may have only 100 WCU, but if they are not used then DDB will allow you to consume this in a burst. In this case rate limiter
@@ -82,7 +84,7 @@ rate_limit_factory:
 
 Things to ensure:
 1. You have Redis running at the boot (if Redis stops in between then we have circuit breakers to avoid the issue)
-2. You may see higher CPU usage in Redis
+2. You may see higher CPU usage in Redis (use ```enable-acquire-optimization=true``` to solve it)
 3. **MUST - you must have DDB table describing permission (only describe is sufficient)**
 
 
