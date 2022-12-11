@@ -61,6 +61,8 @@ rate_limit_factory:
       properties:
         enable-acquire-optimization: true    # This is an optimization to reduce the load in Redis. Try this if you see high CPU usage in 
                                              # redis  (recommended = set it to true)   
+                                             # If most of the time you do not max out the WCU, (which is 99% use case) then setting it to 
+                                             # true is very helpful. It will reduce almost all CPU in Redis 
 
       rate_limit_job_config:
         refresh-time-in-sec: 10         # We need to check the actual DDB WCU value to adjust. This will tell how frequently we will do it                
