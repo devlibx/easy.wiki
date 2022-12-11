@@ -23,14 +23,17 @@ rate_limiters:                                  # List of rate limits - you can 
 ---
 
 
-## DynamoDB specific rate limiter
+## DynamoDB-specific rate limiter
 We sometimes want to ensure we do not go above WCU. We may have provisioned the DDB which will scale, but it takes time.
 And we want to adjust the rate limit to increase automatically. This lib gives a way to achieve most of it
 
 1. Automatically change the rate limit to match the WCU 
 2. ALlow rate limiting to adjust so that the burst capacity (unused WCU during last 5 min can be utilized)
-   This means, you may have only 100 WCU, but if they are not used then DDB will allow you to consume this in burst. In this case rate limiter
+   This means, you may have only 100 WCU, but if they are not used then DDB will allow you to consume this in a burst. In this case rate limiter
    will adjust and will allow you to go ahead
+3. If anything goes wrong, the circuit will open and your code will not break. However, acquire call will be a no-op in this case.
+   - may be we can implement some kind of non-distributed rate limit as fallback (TBD)
+
 
 ```yaml
 rate_limit_factory:
@@ -69,5 +72,12 @@ rate_limit_factory:
         table: test                     # Your table name  
 
 ```
+
+Things to ensure:
+1. You have Redis running at the boot (if redis stops in between then we have circuit breakers to avoid the issue)
+2. You may see higher CPU usage in Redis
+3. **MUST - you must have DDB table describing permission (only describe is sufficent)**
+
+
 
 
