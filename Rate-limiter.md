@@ -82,7 +82,7 @@ rate_limit_factory:
                                         # adjust it by setting it 0.9
                                         # Simple logic - when I get the WCU from DDB, I just multiply that with this no and set it as the rate 
                                           limit
-        region: ap-south-1
+        region: AP_SOUTH_1              # (default=AP_SOUTH_1) Values from com.amazonaws.regions.Regions
         enabled: true                 
         table: test                     # Your table name  
 
