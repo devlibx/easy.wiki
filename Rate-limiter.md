@@ -113,7 +113,6 @@ Things to ensure:
 If you do not max out the WCU (which is 99+% of the time), then :
    1. I was able to do 900+ writes per sec - started with 130+ to 900+ in 25+ min (over VPN which did not allow me to go above this)
    2. Redis server did not cross 8% CPU 
-![Result](https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-MWxUPRrEcilkNBGhI5a%2Fuploads%2FgjI43Kp8KL0vqqIRa88B%2FScreenshot%202022-12-12%20at%2011.22.40%20PM.png?alt=media&token=75cec18b-1463-499d-b104-ccedbcc3ac63)
 
 ###### Why this happens
 The rate limit is powered by a Redis Lua script which takes most of the Redis CPU. Buf if ```enable-acquire-optimization=true```, then we do not run this script every time, instead use simple Redis command to get permits (which is a very low CPU process). 
