@@ -68,6 +68,11 @@ rate_limit_factory:
                                              # true is very helpful. It will reduce almost all CPU in Redis 
 
       rate_limit_job_config:
+
+        # If you use the AWS keys then update the following
+        # AWS_ACCESS_KEY_ID: <AWS key>
+        # AWS_SECRET_ACCESS_KEY: <AWS secret>
+
         refresh-time-in-sec: 10         # We need to check the actual DDB WCU value to adjust. This will tell how frequently we will do it                
         rate-limit-by-write: true
         rate-limit-class: io.github.devlibx.easy.ratelimit.job.ddb.DynamoDbWriteRateLimitJob
@@ -87,7 +92,21 @@ Things to ensure:
 1. You have Redis running at the boot (if Redis stops in between then we have circuit breakers to avoid the issue)
 2. You may see higher CPU usage in Redis (use ```enable-acquire-optimization=true``` to solve it)
 3. **MUST - you must have DDB table describing permission (only describe is sufficient)**
-
+```yaml
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:DescribeTable"
+            ],
+            "Resource": "*" <<<<<< Give access to your table
+        }
+    ]
+}
+```
 
 #### Some results:
 If you do not max out the WCU (which is 99+% of the time), then :
