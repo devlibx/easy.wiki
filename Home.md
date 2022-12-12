@@ -1,5 +1,19 @@
 Welcome to the easy wiki! We have some helper libraries which are very common. 
 
+---
+Find the latest version from - [Devlibx Maven](https://mvnrepository.com/artifact/io.github.devlibx.easy). Use the latest ```0.0.N``` version.
+```xml
+
+
+<dependency>
+    <groupId>io.github.devlibx.easy</groupId>
+    <artifactId>[module name you need to use e.g. helper]</artifactId>
+    <version>0.0.126</version>
+</dependency>
+
+```
+---
+
 * Rate limiter
   * Distributed rate limiter backed by Redis
   * Adaptive rate limiter which scale up/down based on the DDB read/write capacity
