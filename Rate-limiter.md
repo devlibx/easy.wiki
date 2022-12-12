@@ -101,6 +101,7 @@ Things to ensure:
             "Effect": "Allow",
             "Action": [
                 "dynamodb:DescribeTable"
+                .... other read/write permissions ....
             ],
             "Resource": "*" <<<<<< Give access to your table
         }
@@ -114,6 +115,6 @@ If you do not max out the WCU (which is 99+% of the time), then :
    2. Redis server did not cross 8% CPU 
 
 ###### Why this happens
-This rate limit is powered by a Redis Lua script which takes most of the redis CPU. Buf if ```enable-acquire-optimization=true```, then we do not run this script, instead use simple Redis command to get permits (which is a very low CPU process). 
+The rate limit is powered by a Redis Lua script which takes most of the Redis CPU. Buf if ```enable-acquire-optimization=true```, then we do not run this script every time, instead use simple Redis command to get permits (which is a very low CPU process). 
 That is why it is recommended to turn ```enable-acquire-optimization=true```
 
