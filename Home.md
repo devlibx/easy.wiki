@@ -17,6 +17,10 @@ Find the latest version from - [Devlibx Maven](https://mvnrepository.com/artifac
 * [Rate Limiter](https://github.com/devlibx/easy/wiki/Rate-limiter)
   * Distributed rate limiter backed by Redis
   * Adaptive rate limiter which scale up/down based on the DDB read/write capacity
+* [Metric](https://github.com/devlibx/easy/wiki/Metric)
+  * StatsD implementation
+  * Prometheus implementation
+  * Fully integrated into all Easy libraries vi DI e.g. rate limiter, HTTP, messaging etc
 
 
    
