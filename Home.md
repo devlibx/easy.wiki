@@ -21,6 +21,10 @@ Find the latest version from - [Devlibx Maven](https://mvnrepository.com/artifac
   * StatsD implementation
   * Prometheus implementation
   * Fully integrated into all Easy libraries vi DI e.g. rate limiter, HTTP, messaging etc
+* [HTTP](https://github.com/devlibx/easy/wiki/Http)
+  * Circuit Breaker 
+  * Timeouts
+
 
 
    
