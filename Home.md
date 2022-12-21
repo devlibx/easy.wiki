@@ -24,6 +24,7 @@ Find the latest version from - [Devlibx Maven](https://mvnrepository.com/artifac
 * [HTTP](https://github.com/devlibx/easy/wiki/Http)
   * Circuit Breaker 
   * Timeouts
+  * All API call metrics (using IMetrics dependency)
 
 
 
