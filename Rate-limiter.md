@@ -1,6 +1,6 @@
 This is a generic rate limiter, which uses Redis as a backend to provide distributed rate limit.
  
-**IMP - Redis 6.2 or 6.2+ is required e.g. I have tested it on 6.2.6, and Redis should be Non-Clustered (if you are using AWS ElasticCache)**
+> IMP - Redis 6.2 or 6.2+ is required e.g. I have tested it on 6.2.6, and Redis should be Non-Clustered (if you are using AWS ElasticCache)
 - Why 6.2 or 6.2+ => We use "getex" Redis call, which is not available before 6.2
 
 ---
