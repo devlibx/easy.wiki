@@ -8,7 +8,7 @@ Find the latest version from - [Devlibx Maven](https://mvnrepository.com/artifac
 <dependency>
     <groupId>io.github.devlibx.easy</groupId>
     <artifactId>[module name you need to use e.g. helper]</artifactId>
-    <version>0.0.126</version>
+    <version>0.0.142</version>
 </dependency>
 
 ```
@@ -25,6 +25,7 @@ Find the latest version from - [Devlibx Maven](https://mvnrepository.com/artifac
   * Circuit Breaker 
   * Timeouts
   * All API call metrics (using IMetrics dependency)
+  * If you are using Java 21 - verify "Using virtual thread in ResilienceProcessor" logs -> this is shown in http is using virtual threads
 
 
 
