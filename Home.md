@@ -8,7 +8,7 @@ Find the latest version from - [Devlibx Maven](https://mvnrepository.com/artifac
 <dependency>
     <groupId>io.github.devlibx.easy</groupId>
     <artifactId>[module name you need to use e.g. helper]</artifactId>
-    <version>0.0.142</version>
+    <version>0.0.143</version>
 </dependency>
 
 ```
