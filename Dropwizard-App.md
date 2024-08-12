@@ -14,3 +14,20 @@ This provides the base application for your application:
 
 ### Migration to jakarta (Mandatory) 
 Dropwizard 4 need migration from `javax.ws.rs` to `jakarta.ws.rs`. You can do find and replace to change imports. Without this your resource will not be registered and you will not expose the rest apis from your application.
+
+#### Important
+* Use new `io.dropwizard.core` import
+Use new package path - `io.dropwizard.core.Configuration` and `io.dropwizard.core.setup.Environment`
+* Add `enableVirtualThreads=true` to enable dropwizard to use Virtual Threads
+
+```yaml
+server:
+  type: simple
+  applicationContextPath: /your-path
+  adminContextPath: /admin
+  connector:
+    port: 8080
+    type: http
+  enableVirtualThreads: true
+```
+
