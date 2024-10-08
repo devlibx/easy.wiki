@@ -19,7 +19,8 @@ Important: For java 21 with jakarta (replaced javax) use the following
 <!-- 
 What is done here:
 To avoid braking other changes, created this tag which is postfixed with jakarta. The other dropwizard change is to make sure you
-use correct dropwizard versions e.g. 4+ (virtual thread support)
+use correct dropwizard versions e.g. 4+ (virtual thread support).
+You may have already setup all this - just use "0.0.144-jakarta" or latest with postfix "-jakarta"
 -->
 
 <easy.version>0.0.144-jakarta</easy.version>
@@ -35,6 +36,7 @@ use correct dropwizard versions e.g. 4+ (virtual thread support)
             <scope>import</scope>
         </dependency>
 
+        <!-- Start: This may not be needed if you have the proper dependencies set up for Dropwizard -->
         <dependency>
             <groupId>io.dropwizard</groupId>
             <artifactId>dropwizard-dependencies</artifactId>
@@ -47,6 +49,7 @@ use correct dropwizard versions e.g. 4+ (virtual thread support)
             <artifactId>dropwizard-core</artifactId>
             <version>${dropwizard.version}</version>
         </dependency>
+        <!-- End -->
 
         <!-- Other dependencies below -->
 
