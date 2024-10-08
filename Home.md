@@ -12,6 +12,48 @@ Find the latest version from - [Devlibx Maven](https://mvnrepository.com/artifac
 </dependency>
 
 ```
+
+Important: For java 21 with jakarta (replaced javax) use the following
+```xml
+
+<!-- 
+What is done here:
+To avoid braking other changes, created this tag which is postfixed with jakarta. The other dropwizard change is to make sure you
+use correct dropwizard versions e.g. 4+ (virtual thread support)
+-->
+
+<easy.version>0.0.144-jakarta</easy.version>
+<dropwizard.version>4.0.7</dropwizard.version>
+
+<dependencyManagement>
+  <dependencies>            
+        <dependency>
+            <groupId>io.github.devlibx.easy</groupId>
+            <artifactId>easy</artifactId>
+            <version>${easy.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.dropwizard</groupId>
+            <artifactId>dropwizard-dependencies</artifactId>
+            <version>${dropwizard.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.dropwizard</groupId>
+            <artifactId>dropwizard-core</artifactId>
+            <version>${dropwizard.version}</version>
+        </dependency>
+
+        <!-- Other dependencies below -->
+
+    </dependencies>          
+</dependencyManagement>	          
+```
+
 ---
 
 * [Dropwizard App](https://github.com/devlibx/easy/wiki/Dropwizard-App)
