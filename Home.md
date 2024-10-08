@@ -24,7 +24,7 @@ You may have already setup all this - just use "0.0.144-jakarta" or latest with 
 -->
 
 <easy.version>0.0.144-jakarta</easy.version>
-<dropwizard.version>4.0.7</dropwizard.version>
+<dropwizard.version>4.0.7</dropwizard.version>   => or 4.0.4
 
 <dependencyManagement>
   <dependencies>            
